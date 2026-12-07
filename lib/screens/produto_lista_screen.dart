@@ -17,10 +17,14 @@ class _ProdutoListaScreenState extends State<ProdutoListaScreen> {
   @override
   void initState() {
     super.initState();
-    _carregar();
+    _produtos = _repo.listar();
   }
 
-  void _carregar() => setState(() => _produtos = _repo.listar());
+  void _carregar() {
+    setState(() {
+      _produtos = _repo.listar();
+    });
+  }
 
   void _aviso(String msg, {bool erro = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
